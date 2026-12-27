@@ -89,7 +89,7 @@ export default function Auth() {
   const start = step === "signin" || step === "signup";
 
   return (
-    <div className="auth"><section className="auth-card" aria-labelledby="auth-title">
+    <div className="auth"><section className={`auth-card${step === "done" ? " auth-card--profile" : ""}`} aria-labelledby="auth-title">
       <h1 id="auth-title">{TITLES[step]}</h1>
       {start && <>
         <button className="btn alt full" disabled={busy} onClick={() => run(async () => {

@@ -6,19 +6,17 @@ import { createFirebaseClient } from "../lib/firebase/client";
 
 // Firestore documents batches/{id} and exams/{id} override these defaults.
 export const EXAMS = [
-  { id: "ssc", name: "SSC", full: "Staff Selection Commission", url: "https://ssc.gov.in", Icon: ScrollText },
-  { id: "railway", name: "Railway", full: "Indian Railways recruitment", url: "https://indianrailways.gov.in", Icon: TrainFront },
-  { id: "ibps", name: "IBPS", full: "Institute of Banking Personnel Selection", url: "https://www.ibps.in", Icon: Banknote },
-  { id: "ppsc", name: "Punjab PSC", full: "Punjab Public Service Commission", url: "https://ppsc.gov.in", Icon: Building2 },
-  { id: "psssb", name: "PSSSB", full: "Punjab Subordinate Services Selection Board", url: "https://sssb.punjab.gov.in", Icon: Shield },
-  { id: "upsc", name: "UPSC", full: "Union Public Service Commission", url: "https://upsc.gov.in", Icon: Landmark },
-  { id: "navy", name: "Indian Navy", full: "Navy MR and SSR entry", url: "https://www.joinindiannavy.gov.in", Icon: Anchor },
+  { id: "ssc", name: "SSC", full: "Staff Selection Commission", url: "https://ssc.gov.in", logo: "/images/exams/ssc.jpg", Icon: ScrollText },
+  { id: "railway", name: "Railway", full: "Indian Railways recruitment", url: "https://indianrailways.gov.in", logo: "/images/exams/railway.jpg", Icon: TrainFront },
+  { id: "ibps", name: "IBPS", full: "Institute of Banking Personnel Selection", url: "https://www.ibps.in", logo: "/images/exams/ibps.png", Icon: Banknote },
+  { id: "ppsc", name: "Punjab PSC", full: "Punjab Public Service Commission", url: "https://ppsc.gov.in", logo: "/images/exams/ppsc.jpg", Icon: Building2 },
+  { id: "psssb", name: "PSSSB", full: "Punjab Subordinate Services Selection Board", url: "https://sssb.punjab.gov.in", logo: "/images/exams/psssb.png", Icon: Shield },
+  { id: "upsc", name: "UPSC", full: "Union Public Service Commission", url: "https://upsc.gov.in", logo: "/images/exams/upsc.jpg", Icon: Landmark },
+  { id: "navy", name: "Indian Navy", full: "Navy MR and SSR entry", url: "https://www.joinindiannavy.gov.in", logo: "/images/exams/navy.png", Icon: Anchor },
 ];
 
-// The website's own icon; falls back to a generic one if it has none.
-function SiteIcon({ url, Icon }: { url: string; Icon: typeof Anchor }) {
-  const [failed, setFailed] = useState(false);
-  return failed ? <Icon size={28} aria-hidden="true" /> : <img src={`https://www.google.com/s2/favicons?domain=${new URL(url).hostname}&sz=128`} alt="" width={36} height={36} onError={() => setFailed(true)} />;
+function ExamLogo({ logo, name }: { logo: string; name: string }) {
+  return <img src={logo} alt={name} width={40} height={40} style={{ objectFit: "contain", borderRadius: "50%" }} />;
 }
 
 function useRecord(collection: string, id: string) {
@@ -34,7 +32,7 @@ function useRecord(collection: string, id: string) {
 }
 
 export const ExamGrid = () => (
-  <ul className="exams">{EXAMS.map(({ id, name, Icon, url }) => <li key={id}><a href={"#exam-" + id}><span><SiteIcon url={url} Icon={Icon} /></span>{name}</a></li>)}</ul>
+  <ul className="exams">{EXAMS.map(({ id, name, logo }) => <li key={id}><a href={"#exam-" + id}><span><ExamLogo logo={logo} name={name} /></span>{name}</a></li>)}</ul>
 );
 
 export function Exam({ id }: { id: string }) {
@@ -44,7 +42,7 @@ export function Exam({ id }: { id: string }) {
   const rows = [["Notification", "notification"], ["Application dates", "applyDates"], ["Exam date", "examDate"], ["Admit card", "admitCard"], ["Result", "result"], ["Eligibility", "eligibility"]];
   return (
     <article className="page enter"><a href="#home">Back to home</a>
-      <h1><SiteIcon url={exam.url} Icon={exam.Icon} /> {exam.name}</h1><p>{exam.full}</p>
+      <h1><ExamLogo logo={exam.logo} name={exam.name} /> {exam.name}</h1><p>{exam.full}</p>
       <dl>{rows.filter(([, key]) => d[key]).map(([label, key]) => <div key={key}><dt>{label}</dt><dd>{d[key]}</dd></div>)}</dl>
       <Updates id={id} />
       <a className="btn" href={exam.url} target="_blank" rel="noopener noreferrer">Open official website</a>
