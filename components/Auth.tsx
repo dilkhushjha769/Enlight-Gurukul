@@ -1,12 +1,13 @@
 "use client";
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { getAdditionalUserInfo, GoogleAuthProvider, isSignInWithEmailLink, sendPasswordResetEmail, sendSignInLinkToEmail, signInWithEmailAndPassword, signInWithEmailLink, signInWithPopup, signOut, updatePassword } from "firebase/auth";
+import { getAdditionalUserInfo, GoogleAuthProvider, isSignInWithEmailLink, sendPasswordResetEmail, sendSignInLinkToEmail, signInWithEmailAndPassword, signInWithEmailLink, signInWithPopup, updatePassword } from "firebase/auth";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { Eye, EyeOff } from "lucide-react";
+import Profile from "./Profile";
 import { createFirebaseClient } from "../lib/firebase/client";
 
 type Step = "signin" | "signup" | "sent" | "confirm" | "password" | "profile" | "done";
-const TITLES: Record<Step, string> = { signin: "Sign in", signup: "Create your account", sent: "Check your inbox", confirm: "Confirm your email", password: "Create a password", profile: "Complete your profile", done: "You are signed in" };
+const TITLES: Record<Step, string> = { signin: "Sign in", signup: "Create your account", sent: "Check your inbox", confirm: "Confirm your email", password: "Create a password", profile: "Complete your profile", done: "My profile" };
 const ERRORS: Record<string, string> = {
   "auth/invalid-credential": "Email or password is incorrect.",
   "auth/too-many-requests": "Too many attempts. Wait a few minutes and try again.",
@@ -99,10 +100,8 @@ export default function Auth() {
         <p className="or">or use your email</p>
       </>}
       {step === "sent" && <p>We sent a sign-in link to {email}. Open it on this device. Check spam if you cannot find it.</p>}
-      {step === "done" ? <>
-        <p>Your learning account is ready.</p><a className="btn full" href="#home">Go to home</a>
-        <button className="text" onClick={() => run(async () => { await signOut(fb!.auth); setStep("signin"); })}>Sign out</button>
-      </> : step !== "sent" && <form onSubmit={submit}>
+      {step === "done" ? <Profile onSignOut={() => setStep("signin")} />
+      : step !== "sent" && <form onSubmit={submit}>
         {(start || step === "confirm") && field("Email", "email", { type: "email", autoComplete: "email" })}
         {step === "signin" && field("Password", "password", { type: "password", autoComplete: "current-password" })}
         {step === "password" && <>{field("Password (8 or more characters)", "password", { type: "password", minLength: 8, autoComplete: "new-password" })}{field("Confirm password", "confirm", { type: "password", autoComplete: "new-password" })}</>}

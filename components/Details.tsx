@@ -52,7 +52,10 @@ function Updates({ id }: { id: string }) {
     fetch("/api/updates?exam=" + id).then((r) => r.json()).then((j) => setGroups(j.groups ?? [])).catch(() => setGroups([]));
   }, [id]);
   if (!groups) return <p role="status">Loading latest updates…</p>;
-  if (!groups.length) return <p>Updates could not be loaded. Check the official website.</p>;
+  if (!groups.length) {
+    const host = new URL(EXAMS.find((e) => e.id === id)!.url).hostname.replace("www.", "");
+    return <div><p>Live notices are not available from this website. Search the official site:</p><ul className="notices">{["Admit card", "Result", "Exam date", "Notification"].map((t) => <li key={t}><a href={`https://www.google.com/search?q=${encodeURIComponent(`site:${host} ${t}`)}`} target="_blank" rel="noopener noreferrer">{t}</a></li>)}</ul></div>;
+  }
   return <div className="grid">{groups.map((g) => <section key={g.title}><h2>{g.title}</h2><ul className="notices">{g.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer">{l.text}</a></li>)}</ul></section>)}</div>;
 }
 
@@ -64,7 +67,7 @@ export function Batch() {
       <h1>Foundation Batch: Navy MR</h1>
       <div className="detail">
         <div><img src="/images/navy-foundation-batch.png" alt="" /><dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v || (["Lectures", "Notes", "Tests", "Mentorship"].includes(k!) ? "Included" : "To be announced")}</dd></div>)}</dl></div>
-        <aside><strong>₹399</strong><a className="btn full" href="#register">Sign in to enrol</a><p>Or call <a href="tel:6299703904">6299703904</a></p></aside>
+        <aside><strong>₹399</strong><a className="btn full" href="#pay">Pay and enrol</a><p>Or call <a href="tel:6299703904">6299703904</a></p></aside>
       </div>
     </article>
   );

@@ -40,7 +40,7 @@ footer{background:var(--mist);padding-block:40px;margin-top:40px;font-size:.9rem
 nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 68px);overflow:auto;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 20px}
 nav.open{display:block}.group>button{width:100%;justify-content:space-between;min-height:48px;padding-inline:0}.drop{position:static;border:0;box-shadow:none;padding:0 0 8px 8px}
 .hero-in{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}}
-@media(max-width:420px){.brand img{display:none}.wrap{padding-inline:14px}.btn{padding-inline:14px}}
+@media(max-width:420px){.brand img{width:34px;height:34px}.wrap{padding-inline:14px}.btn{padding-inline:14px}}
 .alt svg{margin-right:10px}
 .exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
 .exams a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 8px;border:1px solid var(--line);border-radius:12px;font-weight:600;text-align:center;transition:transform .2s,border-color .2s}
@@ -61,6 +61,11 @@ nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:600;color:var(--muted)}.tabs a[aria-current]{color:var(--navy);font-weight:800}
 body{padding-bottom:72px}
 .quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-top:18px}.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.75rem;font-weight:600}.quick span{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--mist);color:var(--navy)}
-.hero{padding-block:22px}.hero h1{font-size:1.5rem}.hero p,.hero-in>a,.card-body p,.cols{display:none}
+.hero{padding-block:22px}.hero h1{font-size:1.5rem}.hero p,.card-body p,.cols{display:none}
 .hero .btn{margin-top:14px}section{padding-block:22px}h2{font-size:1.25rem;margin-bottom:12px}footer{margin-top:16px;padding-block:20px;font-size:.8rem}
 .exams{grid-template-columns:repeat(3,1fr);gap:8px}.exams a{padding:14px 4px;font-size:.8rem}}
+footer{background:var(--navy);color:#fff}footer p,.cols a{color:#c4d1e5}.contact{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 28px}.fine{border-top:1px solid #ffffff26;padding-top:16px;margin:0;font-size:.8rem}
+.avatar{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:1.6rem;font-weight:800}
+.auth-card dl div{grid-template-columns:110px minmax(0,1fr)}
+.paybox{max-width:460px;margin:auto}.qr{width:240px;margin:16px auto}
+@media print{header,footer,.tabs,.receipt button,.paybox>h1{display:none!important}}
