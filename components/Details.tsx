@@ -39,10 +39,21 @@ export function Exam({ id }: { id: string }) {
   return (
     <article className="page enter"><a href="#home">Back to home</a>
       <h1><exam.Icon size={34} aria-hidden="true" /> {exam.name}</h1><p>{exam.full}</p>
-      <dl>{rows.map(([label, key]) => <div key={key}><dt>{label}</dt><dd>{d[key] || "Check the official website"}</dd></div>)}</dl>
+      <dl>{rows.filter(([, key]) => d[key]).map(([label, key]) => <div key={key}><dt>{label}</dt><dd>{d[key]}</dd></div>)}</dl>
+      <Updates id={id} />
       <a className="btn" href={exam.url} target="_blank" rel="noopener noreferrer">Open official website</a>
     </article>
   );
+}
+
+function Updates({ id }: { id: string }) {
+  const [groups, setGroups] = useState<{ title: string; links: { text: string; url: string }[] }[] | null>(null);
+  useEffect(() => {
+    fetch("/api/updates?exam=" + id).then((r) => r.json()).then((j) => setGroups(j.groups ?? [])).catch(() => setGroups([]));
+  }, [id]);
+  if (!groups) return <p role="status">Loading latest updates…</p>;
+  if (!groups.length) return <p>Updates could not be loaded. Check the official website.</p>;
+  return <div className="grid">{groups.map((g) => <section key={g.title}><h2>{g.title}</h2><ul className="notices">{g.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer">{l.text}</a></li>)}</ul></section>)}</div>;
 }
 
 export function Batch() {

@@ -53,3 +53,4 @@ aside{position:sticky;top:90px;border:1px solid var(--line);border-radius:12px;p
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 @media(max-width:700px){.detail{grid-template-columns:1fr}aside{position:static}dl div{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.notices li{border-bottom:1px solid var(--line)}.notices a{display:block;padding:10px 0;color:#1d4fb8;overflow-wrap:anywhere}
