@@ -3,6 +3,16 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /batches/{id} { allow read: if true; allow write: if false; }
     match /exams/{id} { allow read: if true; allow write: if false; }
+    match /payments/{paymentId} {
+      allow read: if request.auth != null && paymentId == request.auth.uid + '_navy-mr';
+      allow create: if request.auth != null && paymentId == request.auth.uid + '_navy-mr'
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'amount', 'utr', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.amount == 399
+        && request.resource.data.status == 'pending'
+        && request.resource.data.utr.matches('[0-9]{12}');
+    }
     match /users/{userId} {
       allow read: if request.auth != null && request.auth.uid == userId;
       allow create, update: if request.auth != null

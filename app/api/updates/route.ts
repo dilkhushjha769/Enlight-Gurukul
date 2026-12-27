@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const id = new URL(request.url).searchParams.get("exam") ?? "";
   if (!Object.hasOwn(SITES, id)) return Response.json({ error: "Unknown exam" }, { status: 400 });
   try {
-    const res = await fetch(SITES[id], { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) });
+    const res = await fetch(SITES[id], { next: { revalidate: 3600 }, headers: { "User-Agent": "Mozilla/5.0 (compatible; EnlightGurukul/1.0)", Accept: "text/html" }, signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error(String(res.status));
     const html = await res.text();
     const groups = KINDS.map(([title]) => ({ title, links: [] as { text: string; url: string }[] }));

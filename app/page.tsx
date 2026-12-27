@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { BookOpen, ChevronDown, ClipboardCheck, GraduationCap, Home as HomeIcon, Landmark, Menu, Trophy, User, X } from "lucide-react";
 import { Batch, Exam, ExamGrid } from "../components/Details";
+import Payment from "../components/Payment";
 import Auth from "../components/Auth";
 import { createFirebaseClient } from "../lib/firebase/client";
 
@@ -94,7 +95,7 @@ export default function Home() {
       </div></header>
 
       <main>
-        {hash === "register" ? <Auth /> : hash === "batch-navy-mr" ? <div className="wrap"><Batch /></div> : hash.startsWith("exam-") ? <div className="wrap"><Exam key={hash} id={hash.slice(5)} /></div> : page ? <div className="wrap"><Page title={page} /></div> : <>
+        {hash === "pay" ? <div className="wrap"><Payment /></div> : hash === "register" ? <Auth /> : hash === "batch-navy-mr" ? <div className="wrap"><Batch /></div> : hash.startsWith("exam-") ? <div className="wrap"><Exam key={hash} id={hash.slice(5)} /></div> : page ? <div className="wrap"><Page title={page} /></div> : <>
           <div className="hero"><div className="wrap hero-in">
             <div><h1>Prepare for Navy, Coast Guard and government exams</h1>
               <p>Batches, e-books and weekly tests from Enlight Gurukul.</p>
@@ -112,9 +113,11 @@ export default function Home() {
       <nav className="tabs" aria-label="Quick">{TABS.map(([label, to, Icon]) => <a key={label} href={"#" + to} aria-current={(hash || "home") === to ? "page" : undefined}><Icon size={22} aria-hidden="true" />{label}</a>)}</nav>
 
       <footer><div className="wrap">
+        <a className="brand" href="#home"><img src="/images/enlight-gurukul-logo.png" alt="" />Enlight Gurukul</a>
+        <p>Coaching for Navy, Coast Guard and government exams.</p>
+        <div className="contact"><a className="btn" href="tel:6299703904">Call 6299703904</a><a className="btn ghost" href="https://wa.me/917290880644" target="_blank" rel="noopener noreferrer">WhatsApp 7290880644</a></div>
         <div className="cols">{GROUPS.map((g) => <div key={g.title}><h3>{g.title}</h3>{g.items.map((i) => <a key={i} href={"#" + slug(i)}>{i}</a>)}</div>)}</div>
-        <p>Call or WhatsApp: <a href="tel:6299703904">6299703904</a>, <a href="tel:7290880644">7290880644</a></p>
-        <p>© 2026 Enlight Gurukul. A private coaching platform, not affiliated with any government body.</p>
+        <p className="fine">© 2026 Enlight Gurukul. A private coaching platform, not affiliated with any government body.</p>
       </div></footer>
     </>
   );
