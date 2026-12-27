@@ -33,7 +33,8 @@ export default function Auth() {
   }
   async function loadProfile(uid: string) {
     const snap = await getDoc(doc(fb!.db, "users", uid));
-    setStep(snap.exists() ? "done" : "profile");
+    if (!snap.data()?.phone) setV((s) => ({ ...s, fullName: snap.data()?.fullName ?? s.fullName }));
+    setStep(snap.data()?.phone ? "done" : "profile");
   }
   async function finishLink(address: string) {
     const c = await signInWithEmailLink(fb!.auth, address, location.href);
@@ -85,7 +86,11 @@ export default function Auth() {
     <div className="auth"><section className="auth-card" aria-labelledby="auth-title">
       <h1 id="auth-title">{TITLES[step]}</h1>
       {start && <>
-        <button className="btn alt full" disabled={busy} onClick={() => run(async () => loadProfile((await signInWithPopup(fb!.auth, new GoogleAuthProvider())).user.uid))}>Continue with Google</button>
+        <button className="btn alt full" disabled={busy} onClick={() => run(async () => {
+          const { user } = await signInWithPopup(fb!.auth, new GoogleAuthProvider());
+          await setDoc(doc(fb!.db, "users", user.uid), { email: user.email, fullName: user.displayName ?? "", updatedAt: serverTimestamp() }, { merge: true });
+          await loadProfile(user.uid);
+        })}><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10 10 0 0 1-4.4 6.6v5.5h7.1C42.7 36.8 45 31.2 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.3v5.7A22 22 0 0 0 24 46z"/><path fill="#FBBC05" d="M11.7 28.2a13 13 0 0 1 0-8.4v-5.7H4.3a22 22 0 0 0 0 19.8z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2A22 22 0 0 0 4.3 14.1l7.4 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg>Continue with Google</button>
         <p className="or">or use your email</p>
       </>}
       {step === "sent" && <p>We sent a sign-in link to {email}. Open it on this device. Check spam if you cannot find it.</p>}

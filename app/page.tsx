@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { Batch, Exam, ExamGrid } from "../components/Details";
 import Auth from "../components/Auth";
 import { createFirebaseClient } from "../lib/firebase/client";
 
@@ -15,14 +16,12 @@ const PAGES = GROUPS.flatMap((g) => g.items);
 const slug = (t: string) => t.toLowerCase().replace(/ /g, "-");
 
 const PRODUCTS = {
-  "Paid Batches": [{ name: "Foundation Batch: Navy MR", note: "Lectures, notes, tests and mentorship", price: "₹399", image: "/images/navy-foundation-batch.png", cta: "Enrol now", to: "#register" }],
+  "Paid Batches": [{ name: "Foundation Batch: Navy MR", note: "Lectures, notes, tests and mentorship", price: "₹399", image: "/images/navy-foundation-batch.png", cta: "View details", to: "#batch-navy-mr" }],
   "E-Books": [
     { name: "Maths E-Book: Coast Guard", note: "Hindi and English, 1 year access", price: "₹49", image: "/images/coast-guard-maths-ebook.png", cta: "View e-books", to: "#e-books" },
     { name: "Coast Guard Complete E-Book 2026", note: "Maths, GK, Reasoning, Science, English", price: "", image: "/images/coast-guard-ebook-2026.png", cta: "View e-books", to: "#e-books" },
   ],
 };
-const SITES = [["SSC", "https://ssc.gov.in"], ["Railway", "https://indianrailways.gov.in"], ["IBPS", "https://www.ibps.in"], ["Punjab PSC", "https://ppsc.gov.in"], ["PSSSB", "https://sssb.punjab.gov.in"], ["UPSC", "https://upsc.gov.in"]];
-
 const Products = ({ list }: { list: (typeof PRODUCTS)["E-Books"] }) => (
   <div className="grid">{list.map((p) => (
     <article className="card" key={p.name}>
@@ -31,10 +30,6 @@ const Products = ({ list }: { list: (typeof PRODUCTS)["E-Books"] }) => (
         <div className="row"><strong>{p.price}</strong><a className="btn" href={p.to}>{p.cta}</a></div></div>
     </article>))}</div>
 );
-const Sites = () => (
-  <ul className="links">{SITES.map(([n, u]) => <li key={n}><a href={u} target="_blank" rel="noopener noreferrer"><strong>{n}</strong><span>Official website</span></a></li>)}</ul>
-);
-
 const QUIZ = [{ q: "What is 15% of 240?", o: ["32", "36", "40"], a: 1 }, { q: "Which article abolishes untouchability?", o: ["Article 17", "Article 14", "Article 21"], a: 0 }];
 function Quiz() {
   const [n, setN] = useState(0);
@@ -53,7 +48,7 @@ function Page({ title }: { title: string }) {
   return (
     <section className="page"><a href="#home">Back to home</a><h1>{title}</h1>
       {title === "Paid Batches" || title === "E-Books" ? <Products list={PRODUCTS[title]} />
-        : ["Results", "Job Update", "Links"].includes(title) ? <Sites />
+        : ["Results", "Job Update", "Links"].includes(title) ? <ExamGrid />
         : title === "Weekly Test" ? <Quiz />
         : title === "Test Series" ? <p><a className="btn" href="#weekly-test">Take the weekly test</a> <a className="btn alt" href="#pyq">Previous year questions</a></p>
         : <p>Nothing here yet. <a className="text" href="#e-books">Browse e-books</a> while we add {title}.</p>}
@@ -96,7 +91,7 @@ export default function Home() {
       </div></header>
 
       <main>
-        {hash === "register" ? <Auth /> : page ? <div className="wrap"><Page title={page} /></div> : <>
+        {hash === "register" ? <Auth /> : hash === "batch-navy-mr" ? <div className="wrap"><Batch /></div> : hash.startsWith("exam-") ? <div className="wrap"><Exam key={hash} id={hash.slice(5)} /></div> : page ? <div className="wrap"><Page title={page} /></div> : <>
           <div className="hero"><div className="wrap hero-in">
             <div><h1>Prepare for Navy, Coast Guard and government exams</h1>
               <p>Batches, e-books and weekly tests from Enlight Gurukul.</p>
@@ -105,7 +100,7 @@ export default function Home() {
           </div></div>
           <div className="wrap">
             {(["Paid Batches", "E-Books"] as const).map((t) => <section key={t}><h2>{t}</h2><Products list={PRODUCTS[t]} /></section>)}
-            <section><h2>Exam results</h2><Sites /></section>
+            <section><h2>Exam results</h2><ExamGrid /></section>
           </div>
         </>}
       </main>
