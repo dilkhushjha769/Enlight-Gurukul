@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { BookOpen, ChevronDown, ClipboardCheck, GraduationCap, Home as HomeIcon, Landmark, Menu, Trophy, User, X } from "lucide-react";
 import { Batch, Exam, ExamGrid } from "../components/Details";
 import Auth from "../components/Auth";
 import { createFirebaseClient } from "../lib/firebase/client";
@@ -14,6 +14,9 @@ const GROUPS = [
 ];
 const PAGES = GROUPS.flatMap((g) => g.items);
 const slug = (t: string) => t.toLowerCase().replace(/ /g, "-");
+
+const QUICK = [["Batches", "paid-batches", GraduationCap], ["E-Books", "e-books", BookOpen], ["Tests", "weekly-test", ClipboardCheck], ["Exams", "results", Landmark], ["Updates", "job-update", Trophy]] as const;
+const TABS = [["Home", "home", HomeIcon], ["Batches", "paid-batches", GraduationCap], ["Tests", "weekly-test", ClipboardCheck], ["Exams", "results", Landmark], ["Account", "register", User]] as const;
 
 const PRODUCTS = {
   "Paid Batches": [{ name: "Foundation Batch: Navy MR", note: "Lectures, notes, tests and mentorship", price: "₹399", image: "/images/navy-foundation-batch.png", cta: "View details", to: "#batch-navy-mr" }],
@@ -99,11 +102,14 @@ export default function Home() {
             <a href="#paid-batches"><img src="/images/navy-foundation-batch.png" alt="Foundation batch for Navy MR at ₹399" /></a>
           </div></div>
           <div className="wrap">
+            <ul className="quick">{QUICK.map(([label, to, Icon]) => <li key={label}><a href={"#" + to}><span><Icon size={22} aria-hidden="true" /></span>{label}</a></li>)}</ul>
             {(["Paid Batches", "E-Books"] as const).map((t) => <section key={t}><h2>{t}</h2><Products list={PRODUCTS[t]} /></section>)}
             <section><h2>Exam results</h2><ExamGrid /></section>
           </div>
         </>}
       </main>
+
+      <nav className="tabs" aria-label="Quick">{TABS.map(([label, to, Icon]) => <a key={label} href={"#" + to} aria-current={(hash || "home") === to ? "page" : undefined}><Icon size={22} aria-hidden="true" />{label}</a>)}</nav>
 
       <footer><div className="wrap">
         <div className="cols">{GROUPS.map((g) => <div key={g.title}><h3>{g.title}</h3>{g.items.map((i) => <a key={i} href={"#" + slug(i)}>{i}</a>)}</div>)}</div>

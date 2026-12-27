@@ -1,3 +1,4 @@
+import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import { getAnalytics, isSupported } from "firebase/analytics";
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
@@ -10,6 +11,7 @@ export function createFirebaseClient() {
   const appId = process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:706519621887:web:4136e91da0d54607886cca";
   if (!apiKey || !authDomain || !projectId || !appId) return null;
 
+  const fresh = !getApps().length;
   const app = getApps().length
     ? getApp()
     : initializeApp({
@@ -23,6 +25,9 @@ export function createFirebaseClient() {
       });
 
   if (typeof window !== "undefined") {
+    // Invisible reCAPTCHA through App Check; active once the site key is set.
+    const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+    if (fresh && siteKey) initializeAppCheck(app, { provider: new ReCaptchaV3Provider(siteKey), isTokenAutoRefreshEnabled: true });
     void isSupported().then((ok) => { if (ok) getAnalytics(app); });
   }
 

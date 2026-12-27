@@ -2,6 +2,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { getAdditionalUserInfo, GoogleAuthProvider, isSignInWithEmailLink, sendPasswordResetEmail, sendSignInLinkToEmail, signInWithEmailAndPassword, signInWithEmailLink, signInWithPopup, signOut, updatePassword } from "firebase/auth";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
+import { Eye, EyeOff } from "lucide-react";
 import { createFirebaseClient } from "../lib/firebase/client";
 
 type Step = "signin" | "signup" | "sent" | "confirm" | "password" | "profile" | "done";
@@ -18,6 +19,7 @@ const ERRORS: Record<string, string> = {
 export default function Auth() {
   const fb = useMemo(() => createFirebaseClient(), []);
   const [step, setStep] = useState<Step>("signin");
+  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [v, setV] = useState({ email: "", password: "", confirm: "", fullName: "", phone: "", classLevel: "" });
@@ -78,7 +80,10 @@ export default function Auth() {
   }
 
   const field = (label: string, key: keyof typeof v, props: React.InputHTMLAttributes<HTMLInputElement>) => (
-    <label>{label}<input required value={v[key]} onChange={set(key)} {...props} /></label>
+    <label>{label}{props.type === "password" ? (
+      <span className="pass"><input required value={v[key]} onChange={set(key)} {...props} type={show ? "text" : "password"} />
+        <button type="button" aria-label={show ? "Hide password" : "Show password"} aria-pressed={show} onClick={() => setShow(!show)}>{show ? <EyeOff size={20} /> : <Eye size={20} />}</button></span>
+    ) : <input required value={v[key]} onChange={set(key)} {...props} />}</label>
   );
   const start = step === "signin" || step === "signup";
 
