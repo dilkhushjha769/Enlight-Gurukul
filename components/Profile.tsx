@@ -20,7 +20,8 @@ export default function Profile({ onSignOut }: { onSignOut: () => void }) {
     <>
       <div className="avatar" aria-hidden="true">{(d.fullName || user.email || "?")[0].toUpperCase()}</div>
       <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v || "Not added"}</dd></div>)}</dl>
-      <h3>My batches</h3>
+      <h3>My purchases</h3>
+      <p><a className="text" href="#pay-maths-ebook">Coast Guard Maths E-Book</a></p>
       <p>{status === "approved" ? "Foundation Batch: Navy MR, enrolled" : status ? "Foundation Batch: Navy MR, payment under review" : "You have not joined a batch yet."}</p>
       <a className="btn full" href="#pay">{status ? "View payment and receipt" : "Join Navy MR batch, ₹399"}</a>
       <button className="text" onClick={async () => { await signOut(fb.auth); onSignOut(); }}>Sign out</button>

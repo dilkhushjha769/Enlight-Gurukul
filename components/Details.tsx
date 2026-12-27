@@ -15,6 +15,12 @@ export const EXAMS = [
   { id: "navy", name: "Indian Navy", full: "Navy MR and SSR entry", url: "https://www.joinindiannavy.gov.in", Icon: Anchor },
 ];
 
+// The website's own icon; falls back to a generic one if it has none.
+function SiteIcon({ url, Icon }: { url: string; Icon: typeof Anchor }) {
+  const [failed, setFailed] = useState(false);
+  return failed ? <Icon size={28} aria-hidden="true" /> : <img src={`https://www.google.com/s2/favicons?domain=${new URL(url).hostname}&sz=128`} alt="" width={36} height={36} onError={() => setFailed(true)} />;
+}
+
 function useRecord(collection: string, id: string) {
   const [data, setData] = useState<Record<string, string>>({});
   useEffect(() => {
@@ -28,7 +34,7 @@ function useRecord(collection: string, id: string) {
 }
 
 export const ExamGrid = () => (
-  <ul className="exams">{EXAMS.map(({ id, name, Icon }) => <li key={id}><a href={"#exam-" + id}><span><Icon size={28} aria-hidden="true" /></span>{name}</a></li>)}</ul>
+  <ul className="exams">{EXAMS.map(({ id, name, Icon, url }) => <li key={id}><a href={"#exam-" + id}><span><SiteIcon url={url} Icon={Icon} /></span>{name}</a></li>)}</ul>
 );
 
 export function Exam({ id }: { id: string }) {
@@ -38,7 +44,7 @@ export function Exam({ id }: { id: string }) {
   const rows = [["Notification", "notification"], ["Application dates", "applyDates"], ["Exam date", "examDate"], ["Admit card", "admitCard"], ["Result", "result"], ["Eligibility", "eligibility"]];
   return (
     <article className="page enter"><a href="#home">Back to home</a>
-      <h1><exam.Icon size={34} aria-hidden="true" /> {exam.name}</h1><p>{exam.full}</p>
+      <h1><SiteIcon url={exam.url} Icon={exam.Icon} /> {exam.name}</h1><p>{exam.full}</p>
       <dl>{rows.filter(([, key]) => d[key]).map(([label, key]) => <div key={key}><dt>{label}</dt><dd>{d[key]}</dd></div>)}</dl>
       <Updates id={id} />
       <a className="btn" href={exam.url} target="_blank" rel="noopener noreferrer">Open official website</a>
@@ -54,7 +60,7 @@ function Updates({ id }: { id: string }) {
   if (!groups) return <p role="status">Loading latest updates…</p>;
   if (!groups.length) {
     const host = new URL(EXAMS.find((e) => e.id === id)!.url).hostname.replace("www.", "");
-    return <div><p>Live notices are not available from this website. Search the official site:</p><ul className="notices">{["Admit card", "Result", "Exam date", "Notification"].map((t) => <li key={t}><a href={`https://www.google.com/search?q=${encodeURIComponent(`site:${host} ${t}`)}`} target="_blank" rel="noopener noreferrer">{t}</a></li>)}</ul></div>;
+    return <div><p>Live notices are not available from this website. Search the official site:</p><ul className="tiles">{["Admit card", "Result", "Exam date", "Notification"].map((t) => <li key={t}><a href={`https://www.google.com/search?q=${encodeURIComponent(`site:${host} ${t}`)}`} target="_blank" rel="noopener noreferrer">{t}</a></li>)}</ul></div>;
   }
   return <div className="grid">{groups.map((g) => <section key={g.title}><h2>{g.title}</h2><ul className="notices">{g.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer">{l.text}</a></li>)}</ul></section>)}</div>;
 }

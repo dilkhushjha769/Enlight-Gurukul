@@ -22,8 +22,8 @@ const TABS = [["Home", "home", HomeIcon], ["Batches", "paid-batches", Graduation
 const PRODUCTS = {
   "Paid Batches": [{ name: "Foundation Batch: Navy MR", note: "Lectures, notes, tests and mentorship", price: "₹399", image: "/images/navy-foundation-batch.png", cta: "View details", to: "#batch-navy-mr" }],
   "E-Books": [
-    { name: "Maths E-Book: Coast Guard", note: "Hindi and English, 1 year access", price: "₹49", image: "/images/coast-guard-maths-ebook.png", cta: "View e-books", to: "#e-books" },
-    { name: "Coast Guard Complete E-Book 2026", note: "Maths, GK, Reasoning, Science, English", price: "", image: "/images/coast-guard-ebook-2026.png", cta: "View e-books", to: "#e-books" },
+    { name: "Maths E-Book: Coast Guard", note: "Hindi and English, 1 year access", price: "₹49", image: "/images/coast-guard-maths-ebook.png", cta: "Buy e-book", to: "#pay-maths-ebook" },
+    { name: "Coast Guard Complete E-Book 2026", note: "Maths, GK, Reasoning, Science, English", price: "Price on request", image: "/images/coast-guard-ebook-2026.png", cta: "Ask to buy", to: "tel:6299703904" },
   ],
 };
 const Products = ({ list }: { list: (typeof PRODUCTS)["E-Books"] }) => (
@@ -82,7 +82,7 @@ export default function Home() {
   return (
     <>
       <header><div className="wrap bar">
-        <a className="brand" href="#home"><img src="/images/enlight-gurukul-logo.png" alt="" />Enlight Gurukul</a>
+        <a className="brand" href="#home"><img src="/images/enlight-gurukul-logo.png" alt="Enlight Gurukul" /><span>Enlight Gurukul</span></a>
         <nav id="menu" aria-label="Main" className={menu ? "open" : ""}>
           {GROUPS.map((g) => (
             <div className="group" key={g.title} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(""); }}>
@@ -95,7 +95,7 @@ export default function Home() {
       </div></header>
 
       <main>
-        {hash === "pay" ? <div className="wrap"><Payment /></div> : hash === "register" ? <Auth /> : hash === "batch-navy-mr" ? <div className="wrap"><Batch /></div> : hash.startsWith("exam-") ? <div className="wrap"><Exam key={hash} id={hash.slice(5)} /></div> : page ? <div className="wrap"><Page title={page} /></div> : <>
+        {hash === "pay" || hash.startsWith("pay-") ? <div className="wrap"><Payment key={hash} id={hash.slice(4) || "navy-mr"} /></div> : hash === "register" ? <Auth /> : hash === "batch-navy-mr" ? <div className="wrap"><Batch /></div> : hash.startsWith("exam-") ? <div className="wrap"><Exam key={hash} id={hash.slice(5)} /></div> : page ? <div className="wrap"><Page title={page} /></div> : <>
           <div className="hero"><div className="wrap hero-in">
             <div><h1>Prepare for Navy, Coast Guard and government exams</h1>
               <p>Batches, e-books and weekly tests from Enlight Gurukul.</p>
