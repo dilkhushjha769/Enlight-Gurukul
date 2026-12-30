@@ -31,7 +31,7 @@ export default function Auth() {
     if (!fb) { setMsg("Sign-in is unavailable right now. Please try later."); return; }
     setBusy(true); setMsg("");
     try { await task(); }
-    catch (e) { setMsg(ERRORS[(e as { code?: string }).code ?? ""] ?? "Something went wrong. Please try again."); }
+    catch (e) { console.error("Auth error:", e); setMsg(ERRORS[(e as { code?: string }).code ?? ""] ?? "Something went wrong. Please try again."); }
     finally { setBusy(false); }
   }
   async function loadProfile(uid: string) {
